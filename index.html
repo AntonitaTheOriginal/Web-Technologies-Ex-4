@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elegance | Fashion Designer Registration</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;700&family=Raleway:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #f8c8dc; /* Lighter pastel pink */
+            --secondary: #a8a8a8;
+            --dark-pink: #e8a1bf; /* Softer dark pink */
+            --gold: #e6c9b8; /* Muted gold */
+            --cream: #fff5f9; /* Very light pink */
+            --text-dark: #4a4a4a;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Raleway', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            background-color: #000;
+            position: relative;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .slideshow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.7;
+        }
+        
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+        }
+        
+        .slide.active {
+            opacity: 1;
+        }
+        
+        .brand-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .brand-name {
+            color: white;
+            font-size: 8vw;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 700;
+            letter-spacing: 1vw;
+            text-shadow: 2px 2px 15px rgba(0,0,0,0.7);
+            opacity: 0.9;
+            text-align: center;
+            padding: 20px;
+            background: rgba(232, 180, 188, 0.15);
+            border-radius: 10px;
+            backdrop-filter: blur(3px);
+            transform: translateY(-20%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            background-color: rgba(255, 255, 255, 0.97);
+            padding: 50px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(248, 200, 220, 0.4);
+            animation: fadeIn 0.8s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            color: var(--dark-pink);
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: 700;
+            font-size: 2.8rem;
+            position: relative;
+            padding-bottom: 15px;
+            letter-spacing: 1px;
+        }
+        
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 2px;
+            background: linear-gradient(to right, var(--primary), var(--gold));
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #555;
+            font-size: 0.95rem;
+        }
+        
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="password"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+            background-color: rgba(255,255,255,0.9);
+            font-family: 'Raleway', sans-serif;
+        }
+        
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(248, 200, 220, 0.3);
+            background-color: white;
+        }
+        
+        select {
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 15px center;
+            background-size: 1em;
+        }
+        
+        .error {
+            color: #e74c3c;
+            font-size: 0.85rem;
+            margin-top: 8px;
+            display: none;
+            animation: shake 0.5s;
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-5px); }
+            40%, 80% { transform: translateX(5px); }
+        }
+        
+        button {
+            background: linear-gradient(135deg, var(--primary), var(--dark-pink));
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            display: block;
+            width: 100%;
+            margin-top: 20px;
+            box-shadow: 0 4px 15px rgba(232, 180, 188, 0.3);
+        }
+        
+        button:hover {
+            background: linear-gradient(135deg, var(--dark-pink), var(--primary));
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(232, 180, 188, 0.4);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        .success-message {
+            display: none;
+            background-color: #f8f1f7;
+            color: #8a4f7d;
+            padding: 25px;
+            border-radius: 8px;
+            margin-top: 20px;
+            text-align: center;
+            border-left: 5px solid var(--dark-pink);
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        .fashion-categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .category-option {
+            display: flex;
+            align-items: center;
+            background-color: var(--cream);
+            padding: 10px 15px;
+            border-radius: 8px;
+            transition: all 0.3s;
+            border: 1px solid rgba(232, 180, 188, 0.2);
+        }
+        
+        .category-option:hover {
+            background-color: rgba(232, 180, 188, 0.2);
+        }
+        
+        .category-option input[type="checkbox"] {
+            margin-right: 8px;
+            accent-color: var(--primary);
+            width: 18px;
+            height: 18px;
+        }
+        
+        .portfolio-upload {
+            border: 2px dashed #ddd;
+            padding: 25px;
+            text-align: center;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: all 0.3s;
+            background-color: #fafafa;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .portfolio-upload:hover {
+            border-color: var(--primary);
+            background-color: #fff;
+        }
+        
+        .portfolio-upload::before {
+            content: '📁';
+            font-size: 2rem;
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        .char-counter {
+            text-align: right;
+            font-size: 0.85rem;
+            color: var(--secondary);
+            margin-top: 5px;
+        }
+        
+        .char-counter.warning {
+            color: #e67e22;
+        }
+        
+        .char-counter.error {
+            color: #e74c3c;
+        }
+        
+        .terms-label {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+        
+        .terms-label input[type="checkbox"] {
+            margin-right: 10px;
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary);
+        }
+        
+        .form-divider {
+            display: flex;
+            align-items: center;
+            margin: 30px 0;
+            color: var(--secondary);
+            font-size: 0.9rem;
+        }
+        
+        .form-divider::before,
+        .form-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(to right, transparent, #ddd, transparent);
+        }
+        
+        .form-divider::before {
+            margin-right: 15px;
+        }
+        
+        .form-divider::after {
+            margin-left: 15px;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                margin: 20px;
+                padding: 25px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .fashion-categories {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .brand-name {
+                font-size: 12vw;
+                padding: 15px;
+                transform: translateY(-30%);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="slideshow">
+        <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1469334031218-e382a71b716b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');"></div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1483985988355-763728e1935b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');"></div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1539109136881-3be0616acf4b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');"></div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');"></div>
+        <div class="slide" style="background-image: url('https://cdn.pixabay.com/photo/2016/11/19/20/17/catwalk-1840941_960_720.jpg');"></div>
+        <div class="slide" style="background-image: url('https://cdn.pixabay.com/photo/2018/10/23/19/12/podium-3768697_960_720.jpg');"></div>
+        <div class="slide" style="background-image: url('https://cdn.pixabay.com/photo/2021/04/16/07/23/ao-dai-6182846_960_720.jpg');"></div>
+        <div class="slide" style="background-image: url('https://cdn.pixabay.com/photo/2025/05/02/15/58/flower-girl-9574211_960_720.jpg');"></div>
+        <div class="slide" style="background-image: url('https://cdn.pixabay.com/photo/2017/09/06/19/09/women-2722641_960_720.jpg');"></div>
+        <div class="slide" style="background-image: url('https://cdn.pixabay.com/photo/2014/03/10/17/33/woman-284621_960_720.jpg');"></div>
+        <div class="slide" style="background-image: url('https://cdn.pixabay.com/photo/2017/12/13/13/49/wedding-3016803_960_720.jpg');"></div>
+        <div class="slide" style="background-image: url('https://cdn.pixabay.com/photo/2018/02/24/20/41/woman-3179182_960_720.jpg');"></div>
+    </div>
+    
+    <div class="brand-overlay">
+        <div class="brand-name">ELEGANCE</div>
+    </div>
+
+    <div class="container">
+        <h1>Join Elegance Designers</h1>
+        
+        <form id="designerForm" onsubmit="return validateForm()">
+            <div class="form-group">
+                <label for="name">Full Name*</label>
+                <input type="text" id="name" placeholder="Enter your full name" onblur="validateName()">
+                <div id="nameError" class="error">Please enter your full name</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Email Address*</label>
+                <input type="email" id="email" placeholder="yourname@example.com" onblur="validateEmail()">
+                <div id="emailError" class="error">Please enter a valid email address</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" placeholder="+1 (123) 456-7890" onblur="validatePhone()">
+                <div id="phoneError" class="error">Please enter a valid phone number</div>
+            </div>
+            
+            <div class="form-divider">Account Details</div>
+            
+            <div class="form-group">
+                <label for="password">Create Password*</label>
+                <input type="password" id="password" placeholder="At least 8 characters" onkeyup="validatePassword()">
+                <div id="passwordError" class="error">Password must be at least 8 characters</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="confirmPassword">Confirm Password*</label>
+                <input type="password" id="confirmPassword" placeholder="Re-enter your password" onkeyup="validateConfirmPassword()">
+                <div id="confirmPasswordError" class="error">Passwords do not match</div>
+            </div>
+            
+            <div class="form-divider">Design Expertise</div>
+            
+            <div class="form-group">
+                <label for="designSpecialty">Design Specialty*</label>
+                <select id="designSpecialty" onchange="validateSpecialty()">
+                    <option value="">Select your specialty</option>
+                    <option value="couture">Haute Couture</option>
+                    <option value="bridal">Bridal Wear</option>
+                    <option value="menswear">Menswear</option>
+                    <option value="streetwear">Streetwear</option>
+                    <option value="sportswear">Sportswear</option>
+                    <option value="accessories">Accessories</option>
+                    <option value="other">Other</option>
+                </select>
+                <div id="specialtyError" class="error">Please select your design specialty</div>
+            </div>
+            
+            <div class="form-group">
+                <label>Fashion Categories You Work With*</label>
+                <div class="fashion-categories">
+                    <div class="category-option">
+                        <input type="checkbox" id="women" name="categories" value="women">
+                        <label for="women" style="display: inline; margin-left: 5px;">Women's Wear</label>
+                    </div>
+                    <div class="category-option">
+                        <input type="checkbox" id="men" name="categories" value="men">
+                        <label for="men" style="display: inline; margin-left: 5px;">Men's Wear</label>
+                    </div>
+                    <div class="category-option">
+                        <input type="checkbox" id="kids" name="categories" value="kids">
+                        <label for="kids" style="display: inline; margin-left: 5px;">Kids' Wear</label>
+                    </div>
+                    <div class="category-option">
+                        <input type="checkbox" id="accessories" name="categories" value="accessories">
+                        <label for="accessories" style="display: inline; margin-left: 5px;">Accessories</label>
+                    </div>
+                    <div class="category-option">
+                        <input type="checkbox" id="footwear" name="categories" value="footwear">
+                        <label for="footwear" style="display: inline; margin-left: 5px;">Footwear</label>
+                    </div>
+                    <div class="category-option">
+                        <input type="checkbox" id="lingerie" name="categories" value="lingerie">
+                        <label for="lingerie" style="display: inline; margin-left: 5px;">Lingerie</label>
+                    </div>
+                </div>
+                <div id="categoriesError" class="error">Please select at least one category</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="experience">Years of Experience*</label>
+                <input type="text" id="experience" placeholder="e.g. 5" onblur="validateExperience()">
+                <div id="experienceError" class="error">Please enter your years of experience (numbers only)</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="portfolio">Portfolio Link or Upload*</label>
+                <input type="text" id="portfolio" placeholder="Website or social media link" onblur="validatePortfolio()">
+                <div class="portfolio-upload" onclick="document.getElementById('fileUpload').click()">
+                    <p>Click to upload portfolio files (PDF, JPG, PNG up to 5MB)</p>
+                    <input type="file" id="fileUpload" style="display: none;" onchange="handleFileUpload()" multiple>
+                    <div id="fileNames" style="margin-top: 10px; font-size: 0.9rem;"></div>
+                </div>
+                <div id="portfolioError" class="error">Please provide either a link or upload files</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="bio">Designer Bio (Max 500 characters)</label>
+                <textarea id="bio" rows="5" placeholder="Tell us about your design philosophy, inspirations, and achievements..." onkeyup="countChars()"></textarea>
+                <div id="charCount" class="char-counter">0/500 characters</div>
+            </div>
+            
+            <div class="form-group">
+                <label class="terms-label">
+                    <input type="checkbox" id="terms" name="terms">
+                    <span>I agree to the <a href="#" style="color: var(--primary);">terms and conditions</a>*</span>
+                </label>
+                <div id="termsError" class="error">You must agree to the terms</div>
+            </div>
+            
+            <button type="submit">Become an Elegance Designer</button>
+        </form>
+        
+        <div id="successMessage" class="success-message">
+            <h3 style="margin-bottom: 10px; color: #8a4f7d;">🎉 Application Submitted Successfully!</h3>
+            <p>Thank you for joining Elegance's designer community. Our team will review your application and get back to you within 3-5 business days.</p>
+            <p style="margin-top: 10px;">In the meantime, feel free to explore our <a href="#" style="color: var(--dark-pink); font-weight: 600;">designer resources</a>.</p>
+        </div>
+    </div>
+
+    <script>
+        // Slideshow functionality
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        
+        function showSlide(n) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            currentSlide = (n + slides.length) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }
+        
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+        
+        // Change slide every 5 seconds
+        setInterval(nextSlide, 5000);
+        
+        // Enhanced validation functions with animations
+        function showError(elementId, message) {
+            const errorElement = document.getElementById(elementId);
+            errorElement.textContent = message;
+            errorElement.style.display = 'block';
+            errorElement.style.animation = 'shake 0.5s';
+            setTimeout(() => errorElement.style.animation = '', 500);
+        }
+        
+        function hideError(elementId) {
+            document.getElementById(elementId).style.display = 'none';
+        }
+        
+        // Name validation
+        function validateName() {
+            const name = document.getElementById('name').value.trim();
+            if (name === '') {
+                showError('nameError', 'Please enter your full name');
+                return false;
+            } else {
+                hideError('nameError');
+                return true;
+            }
+        }
+        
+        // Email validation
+        function validateEmail() {
+            const email = document.getElementById('email').value.trim();
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            
+            if (!emailRegex.test(email)) {
+                showError('emailError', 'Please enter a valid email address');
+                return false;
+            } else {
+                hideError('emailError');
+                return true;
+            }
+        }
+        
+        // Phone validation (optional)
+        function validatePhone() {
+            const phone = document.getElementById('phone').value.trim();
+            if (phone !== '' && !/^[\d\s\-()+]{10,}$/.test(phone)) {
+                showError('phoneError', 'Please enter a valid phone number');
+                return false;
+            } else {
+                hideError('phoneError');
+                return true;
+            }
+        }
+        
+        // Password validation
+        function validatePassword() {
+            const password = document.getElementById('password').value;
+            if (password.length < 8) {
+                showError('passwordError', 'Password must be at least 8 characters');
+                return false;
+            } else {
+                hideError('passwordError');
+                return true;
+            }
+        }
+        
+        // Confirm password validation
+        function validateConfirmPassword() {
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            if (password !== confirmPassword) {
+                showError('confirmPasswordError', 'Passwords do not match');
+                return false;
+            } else if (confirmPassword === '') {
+                showError('confirmPasswordError', 'Please confirm your password');
+                return false;
+            } else {
+                hideError('confirmPasswordError');
+                return true;
+            }
+        }
+        
+        // Specialty validation
+        function validateSpecialty() {
+            const specialty = document.getElementById('designSpecialty').value;
+            if (specialty === '') {
+                showError('specialtyError', 'Please select your design specialty');
+                return false;
+            } else {
+                hideError('specialtyError');
+                return true;
+            }
+        }
+        
+        // Experience validation
+        function validateExperience() {
+            const experience = document.getElementById('experience').value.trim();
+            if (experience === '' || isNaN(experience)) {
+                showError('experienceError', 'Please enter your years of experience (numbers only)');
+                return false;
+            } else {
+                hideError('experienceError');
+                return true;
+            }
+        }
+        
+        // Portfolio validation
+        function validatePortfolio() {
+            const portfolioLink = document.getElementById('portfolio').value.trim();
+            const fileUpload = document.getElementById('fileUpload').files.length;
+            
+            if (portfolioLink === '' && fileUpload === 0) {
+                showError('portfolioError', 'Please provide either a link or upload files');
+                return false;
+            } else {
+                hideError('portfolioError');
+                return true;
+            }
+        }
+        
+        // Handle file upload
+        function handleFileUpload() {
+            const fileUpload = document.getElementById('fileUpload');
+            const files = fileUpload.files;
+            const fileNamesElement = document.getElementById('fileNames');
+            let isValid = true;
+            let fileNames = [];
+            
+            // Check file types and sizes
+            for (let i = 0; i < files.length; i++) {
+                const fileType = files[i].type;
+                const fileSize = files[i].size / 1024 / 1024; // in MB
+                
+                if (!fileType.match('image.*') && !fileType.match('application/pdf')) {
+                    alert('Only images (JPG, PNG) and PDF files are allowed');
+                    isValid = false;
+                    break;
+                }
+                
+                if (fileSize > 5) {
+                    alert('File size should not exceed 5MB');
+                    isValid = false;
+                    break;
+                }
+                
+                fileNames.push(files[i].name);
+            }
+            
+            if (isValid) {
+                fileNamesElement.innerHTML = '<strong>Selected files:</strong> ' + fileNames.join(', ');
+                validatePortfolio();
+            } else {
+                fileUpload.value = '';
+                fileNamesElement.textContent = '';
+            }
+        }
+        
+        // Character counter for bio
+        function countChars() {
+            const bio = document.getElementById('bio').value;
+            const charCount = document.getElementById('charCount');
+            const remaining = 500 - bio.length;
+            
+            charCount.textContent = `${bio.length}/500 characters (${remaining} remaining)`;
+            
+            if (remaining < 0) {
+                charCount.className = 'char-counter error';
+            } else if (remaining < 50) {
+                charCount.className = 'char-counter warning';
+            } else {
+                charCount.className = 'char-counter';
+            }
+        }
+        
+        // Check if at least one category is selected
+        function validateCategories() {
+            const checkboxes = document.querySelectorAll('input[name="categories"]:checked');
+            if (checkboxes.length === 0) {
+                showError('categoriesError', 'Please select at least one category');
+                return false;
+            } else {
+                hideError('categoriesError');
+                return true;
+            }
+        }
+        
+        // Terms validation
+        function validateTerms() {
+            const termsChecked = document.getElementById('terms').checked;
+            if (!termsChecked) {
+                showError('termsError', 'You must agree to the terms');
+                return false;
+            } else {
+                hideError('termsError');
+                return true;
+            }
+        }
+        
+        // Form validation
+        function validateForm() {
+            const isNameValid = validateName();
+            const isEmailValid = validateEmail();
+            const isPhoneValid = validatePhone();
+            const isPasswordValid = validatePassword();
+            const isConfirmPasswordValid = validateConfirmPassword();
+            const isSpecialtyValid = validateSpecialty();
+            const isCategoriesValid = validateCategories();
+            const isExperienceValid = validateExperience();
+            const isPortfolioValid = validatePortfolio();
+            const isTermsValid = validateTerms();
+            
+            if (isNameValid && isEmailValid && isPhoneValid && isPasswordValid && 
+                isConfirmPasswordValid && isSpecialtyValid && isCategoriesValid && 
+                isExperienceValid && isPortfolioValid && isTermsValid) {
+                
+                // In a real application, you would submit the form to the server here
+                document.getElementById('designerForm').style.display = 'none';
+                document.getElementById('successMessage').style.display = 'block';
+                
+                // Scroll to success message
+                document.getElementById('successMessage').scrollIntoView({ behavior: 'smooth' });
+                
+                // Prevent form submission for this demo
+                return false;
+            } else {
+                // Scroll to first error
+                const firstError = document.querySelector('.error[style="display: block;"]');
+                if (firstError) {
+                    firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+                return false;
+            }
+        }
+    </script>
+</body>
+</html>
